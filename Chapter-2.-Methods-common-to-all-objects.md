@@ -1,5 +1,3 @@
-## Index
-
 Item 8: [Overriding Equals](#overriding-equals)
 
 Item 9: [Overriding Hashcode](#overriding-hashcode)
