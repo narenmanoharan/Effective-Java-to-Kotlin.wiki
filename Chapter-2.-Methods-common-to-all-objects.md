@@ -1,5 +1,5 @@
 
-## Overriding Equals
+## Item 8: Overriding Equals
 
 Don't override the equals method if 
 
@@ -43,7 +43,7 @@ Equals method implements an equivalence relation:
 Do not write equals method on unreliable resources.
 
 
-#### Steps to write a high quality `equals` method
+#### Steps to writing a high quality `equals` method
 
 - Use the `===` operator to check if the argument is a reference to the object
 - Check if the `javaclass` of both the objects are the same
@@ -57,7 +57,7 @@ Do not write equals method on unreliable resources.
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Person.kt)**
 
 
-## Overriding Hashcode
+## Item 9: Overriding Hashcode
 
 There is a rule to always override `hashCode` whenever `equals` is overridden. If this is not obeyed, then this would result in a violation of the contract of the Object.hashCode method and will prevent the class from functioning properly in conjunction with all the has-based collections.
 
@@ -67,7 +67,7 @@ The vital part of writing the `hashCode` method relies on the fact that **equal 
 
 #### Steps to write a high quality `hashCode` method
 
-- Store a constant non zero value calculated from any attribute of the class using it's superclass method
+- Store a constant non-zero value calculated from any attribute of the class using it's superclass method
 
 ```
 var result = fName.hashCode()
@@ -88,7 +88,7 @@ var result = fName.hashCode()
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Person.kt)**
 
 
-## Overriding toString
+## Item 10: Overriding toString
 
 A good `toString` implementation makes the class much more pleasant to use. It clearly displays the most significant information required in a class object. If the `toString` method is not overridden, then printing the object would returns the class name followed by the unsigned hexadecimal representation of the hashcode.
 
@@ -101,7 +101,7 @@ Also provide programmatic access to all the information contained in the value r
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Person.kt)**
 
 
-## Cloning Objects
+## Item 11: Cloning Objects
 
 Cloning in kotlin is as easy as calling the copy method from the data class. The method provided by the data class offers the following:
 
@@ -113,9 +113,9 @@ Cloning in kotlin is as easy as calling the copy method from the data class. The
 
 This method provided by Kotlin itself, satisfies all the requirements that are requested by the contract of implementing the Cloneable interface in Java to expose the protected clone() method in the object class.
 
-And in this method we could also provide named arguments as to what should be different from the data class it is cloned from. The data class in kotlin uses the copy constructor approach from java to implement it's cloning facility.
+And in this method we could also provide named arguments as to what should be different from the data class it is cloned from. The data class in kotlin uses the copy constructor approach from Java to implement it's cloning facility.
 
-It uses a copy constructor and a static factory which provides a lot more robustness over implementing the cloneable interface. Such as
+It uses a copy constructor and a static factory which provides a lot more robustness over implementing the Cloneable interface. Such as
 
 - Doesn't rely on a risk-prone extralinguistic object creation mechanism
 - Doesn't demand unenforceable adherence to not-so documented conventions
@@ -128,7 +128,7 @@ It uses a copy constructor and a static factory which provides a lot more robust
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Sheep.kt)**
 
 
-## Implementing Comparable and Using Comparators
+## Item 12: Implementing Comparable and Using Comparators
 
 Implementing the comparable interface in the class provides a "natural" way of ordering the objects created by the class. The `compareTo` method provided by the comparable interface is used to sort the collection in the way specified. The general contract of the `compareTo` method is similar to that of the `equals` method. 
 
@@ -136,7 +136,7 @@ Implementing the comparable interface in the class provides a "natural" way of o
 - Returns a negative integer if the object is less than the object it is compared to.
 - Returns zero if they are equal
 - Returns a positive integer if the object is greater than the object it is compared to.
-- Throws `ClassCastException` if the specified object's type prevents it from being compared to this object.
+- Throws `ClassCastException` if the specified object's type prevents it from being compared to this Object.
 
 The contract specification goes as follows
 
