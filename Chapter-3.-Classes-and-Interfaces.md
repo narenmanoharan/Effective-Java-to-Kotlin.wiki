@@ -1,3 +1,23 @@
+Item 13: [Class and Member accessibility minimization](#class-and-member-accessibility-minimization)
+
+Item 14: [Accessor Methods or Properties](#accessor-methods-or-properties)
+
+Item 15: [Minimize Mutability](#minimize-mutability)
+
+Item 16: [Favor Composition over Inheritance](#favor-composition-over-inheritance)
+
+Item 17: [Design and Document for inheritance or else prohibit it](#design-and-document-for-inheritance-or-else-prohibit-it)
+
+Item 18: [Prefer interfaces to abstract classes](#prefer-interfaces-to-abstract-classes)
+
+Item 19: [Use interface only to define types](#use-interface-only-to-define-types)
+
+Item 20: [Prefer class hierarchies to tagged classes](#prefer-class-hierarchies-to-tagged-classes)
+
+Item 21: [Use function literals to represent strategies](#use-function-literals-to-represent-strategies)
+
+Item 22: [Inner Classes](#inner-classes)
+
 ## Item 13: Class and Member accessibility minimization
 
 #### Rule of thumb: Make each class or member as inaccessible as possible.
