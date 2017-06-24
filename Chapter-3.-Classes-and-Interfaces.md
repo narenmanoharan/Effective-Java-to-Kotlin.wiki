@@ -1,4 +1,4 @@
-## Class and Member accessibility minimization
+## Item 13: Class and Member accessibility minimization
 
 #### Rule of thumb: Make each class or member as inaccessible as possible.
 
@@ -25,7 +25,7 @@ The data class in kotlin provides us with all the necessary tools under the hood
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Bear.kt)**
 
 
-## Accessor Methods or Properties
+## Item 14: Accessor Methods or Properties
 
 Do not use public properties which are mutable. This could adversely encapsulation. In Kotlin, properties function as default getters and setters meaning that we don't explicit have to method getters and setters for every field that we have in a class. But it helps to set custom getters and setters as follows. 
 
@@ -56,7 +56,7 @@ Also, public classes should never expose mutable fields. If a class is package-p
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/HeightConverter.kt)**
 
 
-## Minimize Mutability
+## Item 15: Minimize Mutability
 
 Immutability is an important concept in programming especially concurrent programming where multiple threads might try and access a specific resource. Making the resource immutable helps us make sure that the state isn't altered by any one thread and read incorrectly by other threads leading to a race condition.
 
@@ -98,7 +98,7 @@ Also implicitly making the object lazy also helps when trying to retrieve the pr
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Complex.kt)**
 
 
-## Favor Composition over Inheritance
+## Item 16: Favor Composition over Inheritance
 
 In this module, we will discuss the effects of *implementation inheritance* which occurs when one class inherits another. The other case where *interface inheritance* takes place does not have any glaring holes that need to be addressed.
 
@@ -146,7 +146,7 @@ Also, these type of compositions is not suitable for Callback frameworks where o
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/CEO.kt)**
 
 
-## Design and Document for inheritance or else prohibit it
+## Item 17: Design and Document for inheritance or else prohibit it
 
 Inheriting a class that is not documented for inheritance will always result in broken and unmanageable code. As we saw in the previous module, documenting an `open class` with all the necessary information known to inherit the methods is vital to inheritance.
 
@@ -176,7 +176,7 @@ class Dog: Animal {
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Animal.kt)**
 
 
-## Prefer interfaces to abstract classes
+## Item 18: Prefer interfaces to abstract classes
 
 Two ways that permit multiple implementations:
 
@@ -210,7 +210,7 @@ Documenting such skeletal implementations are vital since they are designed for 
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Skeleton.kt)**
 
 
-## Use interface only to define types
+## Item 19: Use interface only to define types
 
 The interface should only be used to define *types* for the class which implements it. The interface should say something about the client instances which implement them.
 
@@ -243,7 +243,7 @@ class TheNYTimesAPI {
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/TheNYTimesAPI.kt)**
 
 
-## Prefer class hierarchies to tagged classes
+## Item 20: Prefer class hierarchies to tagged classes
 
 > Tagged class is a class defined using enums and tag fields through which the instances are flavored.
 
@@ -281,7 +281,7 @@ open class Rectangle(val length: Int, val width: Int) : Figure() {
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Figure.kt)**
 
 
-## Use function literals to represent strategies
+## Item 21: Use function literals to represent strategies
 
 With kotlin, we have support for lambdas, higher order functions, domain specific delegates and function literals. This comes to our aid when implementing strategies or more specifically the Strategy pattern.
 
