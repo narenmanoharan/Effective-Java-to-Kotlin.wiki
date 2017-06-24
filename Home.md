@@ -6,50 +6,8 @@ Kotlin implementation of the effective java items from [Effective Java](https://
 
 ## Table of Contents
 
-### Chapter 1. Creating and Destroying Objects
+### [Chapter 1. Creating and Destroying Objects](https://github.com/narenkmanoharan/Effective-Java-to-Kotlin/wiki/Chapter-1.-Creating-and-Destroying-objects)
 
-Item 1: [Static Factory Methods](#static-factory-methods)
+### [Chapter 2. Methods common to all objects](https://github.com/narenkmanoharan/Effective-Java-to-Kotlin/wiki/Chapter-2.-Methods-common-to-all-objects)
 
-Item 2: [Builder Pattern](#builder-pattern)
-
-Item 3: [Singleton Pattern](#singleton-pattern)
-
-Item 4: [Private Constructors](#private-constructors)
-
-Item 5: [Avoid creating unnecessary objects](#avoid-creating-unnecessary-objects)
-
-Item 6: [Eliminate Obsolete Object References](#eliminate-obsolete-object-references)
-
-Item 7: [Avoid finalizers](#avoid-finalizers)
-
-### Chapter 2. Methods common to all objects
-
-Item 8: [Overriding Equals](#overriding-equals)
-
-Item 9: [Overriding Hashcode](#overriding-hashcode)
-
-Item 10: [Overriding toString](#overriding-tostring)
-
-Item 11: [Cloning Objects](#cloning-objects)
-
-Item 12: [Implementing Comparable and Using Comparators](#implementing-comparable-and-using-comparators)
-
-### Chapter 3. Classes and Interfaces
-
-Item 13: [Class and Member accessibility minimization](#class-and-member-accessibility-minimization)
-
-Item 14: [Accessor Methods or Properties](#accessor-methods-or-properties)
-
-Item 15: [Minimize Mutability](#minimize-mutability)
-
-Item 16: [Favor Composition over Inheritance](#favor-composition-over-inheritance)
-
-Item 17: [Design and Document for inheritance or else prohibit it](#design-and-document-for-inheritance-or-else-prohibit-it)
-
-Item 18: [Prefer interfaces to abstract classes](#prefer-interfaces-to-abstract-classes)
-
-Item 19: [Use interface only to define types](#use-interface-only-to-define-types)
-
-Item 20: [Prefer class hierarchies to tagged classes](#prefer-class-hierarchies-to-tagged-classes)
-
-Item 21: [Use function literals to represent strategies](#use-function-literals-to-represent-strategies)
+### [Chapter 3. Classes and Interfaces](https://github.com/narenkmanoharan/Effective-Java-to-Kotlin/wiki/Chapter-3.-Classes-and-Interfaces)
