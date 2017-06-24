@@ -1,3 +1,14 @@
+## Index
+
+Item 8: [Overriding Equals](#overriding-equals)
+
+Item 9: [Overriding Hashcode](#overriding-hashcode)
+
+Item 10: [Overriding toString](#overriding-tostring)
+
+Item 11: [Cloning Objects](#cloning-objects)
+
+Item 12: [Implementing Comparable and Using Comparators](#implementing-comparable-and-using-comparators)
 
 ## Item 8: Overriding Equals
 
@@ -50,7 +61,7 @@ Do not write equals method on unreliable resources.
 - Cast the argument to the correct type
 - Every significant field in the class needs to be checked for logical equality to the corresponding field of the object
 - Check if the method obeys symmetry, transitivity and if it is consistent.
-- Also make sure to override the `hashCode` method.
+- Also, make sure to override the `hashCode` method.
 
 > **In Kotlin, we get all this for free using the `data class` provided by default**
     
@@ -67,7 +78,7 @@ The vital part of writing the `hashCode` method relies on the fact that **equal 
 
 #### Steps to write a high quality `hashCode` method
 
-- Store a constant non-zero value calculated from any attribute of the class using it's superclass method
+- Store a constant non-zero value calculated from any attribute of the class using its superclass method
 
 ```
 var result = fName.hashCode()
@@ -90,11 +101,11 @@ var result = fName.hashCode()
 
 ## Item 10: Overriding toString
 
-A good `toString` implementation makes the class much more pleasant to use. It clearly displays the most significant information required in a class object. If the `toString` method is not overridden, then printing the object would returns the class name followed by the unsigned hexadecimal representation of the hashcode.
+A good `toString` implementation makes the class much more pleasant to use. It clearly displays the most significant information required in a class object. If the `toString` method is not overridden, then printing the object would return the class name followed by the unsigned hexadecimal representation of the hashcode.
 
 If there is a specific format of the `toString` then mention them in the documentation. If not then make a specific comment about the `toString` method. 
 
-Also provide programmatic access to all the information contained in the value returned by `toString`.
+Also, provide programmatic access to all the information contained in the value returned by `toString`.
 
 > **In Kotlin, we get all this for free using the `data class` provided by default**
 
@@ -111,9 +122,9 @@ Cloning in kotlin is as easy as calling the copy method from the data class. The
 - x.copy().equals(x)
 ```
 
-This method provided by Kotlin itself, satisfies all the requirements that are requested by the contract of implementing the Cloneable interface in Java to expose the protected clone() method in the object class.
+This method provided by Kotlin itself satisfies all the requirements that are requested by the contract of implementing the Cloneable interface in Java to expose the protected clone() method in the object class.
 
-And in this method we could also provide named arguments as to what should be different from the data class it is cloned from. The data class in kotlin uses the copy constructor approach from Java to implement it's cloning facility.
+And in this method, we could also provide named arguments as to what should be different from the data class it is cloned from. The data class in kotlin uses the copy constructor approach from Java to implement it's cloning facility.
 
 It uses a copy constructor and a static factory which provides a lot more robustness over implementing the Cloneable interface. Such as
 
@@ -150,7 +161,7 @@ The contract specification goes as follows
 
 #### `compareBy` using Comparator
 
-The `compareBy` function available in Kotlin is used to sort an object with multiple fields with the use of comparators and method references. This creates a comparator using the sequence of functions to calculate a result of comparison. This is called in the sequence that we need the list to be ordered.
+The `compareBy` function available in Kotlin is used to sort an object with multiple fields with the use of comparators and method references. This creates a comparator using the sequence of functions to calculate a result of the comparison. This is called in the sequence that we need the list to be ordered.
 
 ```
 // Using the it operator
