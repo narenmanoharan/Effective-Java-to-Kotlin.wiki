@@ -23,7 +23,7 @@ A simple static method that returns an instance of the class. Implemented in Kot
 - getType
 - newType
 
-**[Code available here](https:/github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Car.kt)**
+**[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Car.kt)**
 
 
 ## Item 2: Builder Pattern
