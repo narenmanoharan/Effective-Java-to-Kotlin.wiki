@@ -1,3 +1,18 @@
+## Index
+
+Item 1: [Static Factory Methods](#static-factory-methods)
+
+Item 2: [Builder Pattern](#builder-pattern)
+
+Item 3: [Singleton Pattern](#singleton-pattern)
+
+Item 4: [Private Constructors](#private-constructors)
+
+Item 5: [Avoid creating unnecessary objects](#avoid-creating-unnecessary-objects)
+
+Item 6: [Eliminate Obsolete Object References](#eliminate-obsolete-object-references)
+
+Item 7: [Avoid finalizers](#avoid-finalizers)
 
 ## Item 1: Static Factory Methods
 
