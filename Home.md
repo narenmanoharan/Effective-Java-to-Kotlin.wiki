@@ -8,8 +8,6 @@ Kotlin implementation of the effective java items from [Effective Java](https://
 
 ### Chapter 1. Creating and Destroying Objects
 
-Item 0: [Introduction](#introduction)
-
 Item 1: [Static Factory Methods](#static-factory-methods)
 
 Item 2: [Builder Pattern](#builder-pattern)
