@@ -1,13 +1,3 @@
-Item 8: [Overriding Equals](#overriding-equals)
-
-Item 9: [Overriding Hashcode](#overriding-hashcode)
-
-Item 10: [Overriding toString](#overriding-tostring)
-
-Item 11: [Cloning Objects](#cloning-objects)
-
-Item 12: [Implementing Comparable and Using Comparators](#implementing-comparable-and-using-comparators)
-
 ## Item 8: Overriding Equals
 
 Don't override the equals method if 
