@@ -1,5 +1,3 @@
-## Index
-
 Item 1: [Static Factory Methods](#static-factory-methods)
 
 Item 2: [Builder Pattern](#builder-pattern)
