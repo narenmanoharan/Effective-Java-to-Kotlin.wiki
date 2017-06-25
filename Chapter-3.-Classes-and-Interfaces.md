@@ -1,10 +1,10 @@
-## Class and Member accessibility minimization
+## Item 13: Class and Member accessibility minimization
 
 #### Rule of thumb: Make each class or member as inaccessible as possible.
 
 Kotlin helps in this regard by making every class uninheritable by default. So, in order to make a class support inheritance, we need to mention `open class` to enable it.
 
-Also instance fields should always be private and preferred to be immutable to make sure that it is thread-safe.
+Also, instance fields should always be private and preferred to be immutable to make sure that it is thread-safe.
 
 And there are four specific access specifiers
 
@@ -15,7 +15,7 @@ And there are four specific access specifiers
 
 #### Dealing with arrays and Static Fields
 
-When dealing with arrays in accessor fields make sure that  you either return a copy of the array or an immutableList that cannot be changed.
+When dealing with arrays in accessor fields make sure that you either return a copy of the array or an immutableList that cannot be changed.
 It is important that the user does not tamper with the references.
 
 Ensure that the Public API that you build has only constant static fields as the only available public fields. 
@@ -25,7 +25,7 @@ The data class in kotlin provides us with all the necessary tools under the hood
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Bear.kt)**
 
 
-## Accessor Methods or Properties
+## Item 14: Accessor Methods or Properties
 
 Do not use public properties which are mutable. This could adversely encapsulation. In Kotlin, properties function as default getters and setters meaning that we don't explicit have to method getters and setters for every field that we have in a class. But it helps to set custom getters and setters as follows. 
 
@@ -40,34 +40,34 @@ var integerRepresentation: String
 We can also make sure that the properties remain private using the following:
 
 ```kotlin
-var setterVisibility: String = "abc"
+var setterVisibility: String = "ABC"
     private set // the setter is private and has the default implementation
 
 var setterWithAnnotation: Any? = null
     @Inject set // annotate the setter with Inject
 ```
 
-Also public classes should never expose mutable fields. If a class is package-private or is a private nested class, then exposing the properties is not a problem.
+Also, public classes should never expose mutable fields. If a class is package-private or is a private nested class, then exposing the properties is not a problem.
 
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/HeightConverter.kt)**
 
 
-## Minimize Mutability
+## Item 15: Minimize Mutability
 
 Immutability is an important concept in programming especially concurrent programming where multiple threads might try and access a specific resource. Making the resource immutable helps us make sure that the state isn't altered by any one thread and read incorrectly by other threads leading to a race condition.
 
-By making a class immutable we can control the number of state it could be in by creating objects corresponding each state either using constructors or static factories. Kotlin heavily places emphasis on making objects and classes immutable with the introduction of `val`.
+By making a class immutable we can control the number of states it could be in by creating objects corresponding each state either using constructors or static factories. Kotlin heavily places emphasis on making objects and classes immutable with the introduction of `val`.
 
 > **The general rule of thumb in Kotlin is to make every reference a val is possible.**
 
-Immutable classes in general are easier to design, implement and use than its mutable variants. They are also less error prone and more secure.
+Immutable classes, in general, are easier to design, implement and use than its mutable variants. They are also less error prone and more secure.
 
 Here are the rules to make a class immutable,
 
 - Do not provide method to mutate the objects state (Mutators)
 - Leave the class closed by default - To stop subclassing
 - All the properties should be `private vals`
-- Exclusive access to any mutable components - If the class has property that refers to mutable objects then make sure that it does not contain any reference to these objects. Always return a defensive copy in constructors, accessors and readObject methods.
+- Exclusive access to any mutable components - If the class has a property that refers to mutable objects then make sure that it does not contain any reference to these objects. Always return a defensive copy in constructors, accessors and readObject methods.
 
 #### Advantages of Immutable Objects
 
@@ -93,10 +93,9 @@ Also implicitly making the object lazy also helps when trying to retrieve the pr
 
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Complex.kt)**
 
+## Item 16: Favor Composition over Inheritance
 
-## Favor Composition over Inheritance
-
-In this module, we will discuss the effects of *implementation inheritance* which occurs when one class inherits another. The other case where *interface inheritance* takes place does not have any glaring holes that needs to be addressed.
+In this module, we will discuss the effects of *implementation inheritance* which occurs when one class inherits another. The other case where *interface inheritance* takes place does not have any glaring holes that need to be addressed.
 
 
 > **Composition models the "has-a" relationship**
@@ -108,7 +107,7 @@ Only use inheritance when the class that you are extending has been documented f
 
 #### Problems with Implementation Inheritance
 
-Inheritance in general violates encapsulation. In order to create a subclass from a class, we need open up the class for extension which breaks encapsulation and many other SOLID principles that we talked about. Also inheritance creates dependence upon the superclass so as to make sure we propagate the change that takes place in the superclass. If a specific change is made to the superclass and it is not addressed in the subclasses then most of the time, the code breaks.
+Inheritance, in general, violates encapsulation. In order to create a subclass from a class, we need open up the class for an extension which breaks encapsulation and many other SOLID principles that we talked about. Also, inheritance creates dependence upon the superclass so as to make sure we propagate the change that takes place in the superclass. If a specific change is made to the superclass and it is not addressed in the subclasses then most of the time, the code breaks.
 
 This is why it is always important to **inherit only from classes which are documented for inheritance.** In these classes, we have all the information we know and a contract such that if a code breaking change is made, then we have the proper documentation to fix it as soon as possible.
 
@@ -133,14 +132,14 @@ class Window(val bounds:Rectangle) {
 
 > This type of forwarding is loosely known as Delegation
 
-Also these type of compositions are not suitable for Callback frameworks where objects references get passed around. In this case, the SELF reference of the class gets muddled and so it is better to avoid the wrapper class in such cases.
+Also, these type of compositions is not suitable for Callback frameworks where objects references get passed around. In this case, the SELF-reference of the class gets muddled and so it is better to avoid the wrapper class in such cases.
 
 > **Rule of thumb: Check if the following can be implemented using Composition before using Inheritance.**
 
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/CEO.kt)**
 
 
-## Design and Document for inheritance or else prohibit it
+## Item 17: Design and Document for inheritance or else prohibit it
 
 Inheriting a class that is not documented for inheritance will always result in broken and unmanageable code. As we saw in the previous module, documenting an `open class` with all the necessary information known to inherit the methods is vital to inheritance.
 
@@ -160,7 +159,7 @@ open class Animal {
     ...
 }
 
-class Dog : Animal {
+class Dog: Animal {
     ...
 }
 ```
@@ -168,10 +167,9 @@ class Dog : Animal {
 
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Animal.kt)**
 
+## Item 18: Prefer interfaces to abstract classes
 
-## Prefer interfaces to abstract classes
-
-Two ways that permits multiple implementations:
+Two ways that permit multiple implementations:
 
 1. Interfaces
 2. Abstract Classes
@@ -180,7 +178,7 @@ Two ways that permits multiple implementations:
 
 > Existing classes can easily implement a new interface
 
-All a class has to do when it comes to implementing a new interface is to implement all the required methods (Non default methods). This cannot be said about abstract class high up in the type hierarchy where it subclasses an ancestor of both classes. This might end up forcing all its descendants to extend the new abstract class whether or not is appropriate for them.
+All a class has to do when it comes to implementing a new interface is to implement all the required methods (Nondefault methods). This cannot be said about abstract class high up in the type hierarchy where it subclasses an ancestor of both classes. This might end up forcing all its descendants to extend the new abstract class whether or not is appropriate for them.
 
 > Interfaces are ideal for defining mixins
 
@@ -188,7 +186,7 @@ A mixin is a type that a class can implement in addition to its "primary type" t
 
 > Non-hierarchical type frameworks
 
-Type hierarchy is difficult to build since real world instances do not exactly fit into a rigid hierarchy. This can only be modeled by interfaces in the way with the flexibility that we need.
+The type hierarchy is difficult to build since real world instances do not exactly fit into a rigid hierarchy. This can only be modeled by interfaces in the way with the flexibility that we need.
 
 > Enable safe, powerful functionality enhancements
 
@@ -196,16 +194,16 @@ If abstract classes are used to implement inheritance in the first go, then we l
 
 > Skeletal implementations (AbstractImplementations) are a combination of interfaces and abstract classes which combine together to allows ***Simulated Multiple Inheritance***. 
 
-Documenting such skeletal implementations are vital since they are designed for inheritance. Unlike in Java 7, Kotlin interfaces can have also have default implementations in them which take away the evolution advantage of the abstract class.
+Documenting such skeletal implementations are vital since they are designed for inheritance. Unlike in Java 7, Kotlin interfaces can have also had default implementations in them which take away the evolutionary advantage of the abstract class.
 
 > Both Java 8 and Kotlin add flexibility to interfaces with default method implementations which greatly add flexibility to the interfaces and help improve the functionality.
 
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Skeleton.kt)**
 
 
-## Use interface only to define types
+## Item 19: Use interface only to define types
 
-Interface should only be used to define *types* for the class which implements it. The interface should say something about the client instances which implement them.
+The interface should only be used to define *types* for the class which implements it. The interface should say something about the client instances which implement them.
 
 > An important anti-pattern which should be avoided is the **Constant Interface anti-pattern** (Poor use of interface)
 
@@ -215,7 +213,7 @@ This might cause implementation detail to leak into the class's exported API. If
 
 - In an existing class or interface, just add them in the class or interface. *Eg. Integer (MAX_VALUE, MIN_VALUE)*
 
-- If the constants are best viewed as the members of an enum type them implement them as an enum class
+- If the constants are best viewed as the members of an enum type them to implement them as an enum class
 
 - Export them in a non-instantiable Utility class.
 
@@ -234,13 +232,13 @@ class TheNYTimesAPI {
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/TheNYTimesAPI.kt)**
 
 
-## Prefer class hierarchies to tagged classes
+## Item 20: Prefer class hierarchies to tagged classes
 
 > Tagged class is a class defined using enums and tag fields through which the instances are flavored.
 
-They are cluttered with boilerplate, including enum declarations, tag fields and switch statements. Memory usage of these instances are burdened with irrelevant fields belonging to other flavors. **Tagged classes are verbose, error-prone and inefficient**
+They are cluttered with boilerplate, including enum declarations, tag fields, and switch statements. Memory usage of these instances is burdened with irrelevant fields belonging to other flavors. **Tagged classes are verbose, error-prone and inefficient**
 
-**A tagged classes is a pallid imitation of a class hierarchy.** Abstract classes and interfaces are used to model this class hierarchy the way we want to. This can add much more flexibility to the class that we build. This class can be further extending to house even more features and flavors.  
+**A tagged class is a pallid imitation of a class hierarchy.** Abstract classes and interfaces are used to model this class hierarchy the way we want to. This can add much more flexibility to the class that we build. This class can be further extending to house even more features and flavors.  
 
 **Rule of thumb: Do not use tagged classes but use class hierarchy instead**
 
@@ -268,9 +266,9 @@ open class Rectangle(val length: Int, val width: Int) : Figure() {
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Figure.kt)**
 
 
-## Use function literals to represent strategies
+## Item 21: Use function literals to represent strategies
 
-With kotlin we have support for lambdas, higher order functions, domain specific delegates and function literals. This comes to our aid when implementing strategies or more specifically the Strategy pattern.
+With kotlin, we have support for lambdas, higher order functions, domain specific delegates and function literals. This comes to our aid when implementing strategies or more specifically the Strategy pattern.
 
 > Define a family of algorithms, encapsulate each one, and make them interchangeable
 
@@ -297,7 +295,7 @@ val upperCasePrinter: Printer = Printer(upperCaseFormatter)
 
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Customer.kt)**
 
-## Favor static member classes over nonstatic
+## Item 22: Favor static member classes over nonstatic
 
 Inner classes are nothing but classes defined inside an enclosing class. These classes have various levels of scopes when it comes to accessing variables. The different types of inner classes are 
 
@@ -308,9 +306,9 @@ Inner classes are nothing but classes defined inside an enclosing class. These c
 
 #### Static Member Class
 
-Ordinary class that happens to be declared inside another class and has access to all of the enclosing class’s members, even those declared private. 
+The ordinary class that happens to be declared inside another class and has access to all of the enclosing class’s members, even those declared private. 
 
-> One common use of a static member class is as a public helper class, useful only in conjunction with its outer class.
+> One common use of a static member class is a public helper class, useful only in conjunction with its outer class.
 
 ```Kotlin
 class Static {
@@ -370,7 +368,7 @@ inner.getOuterVal() // 100
 
 #### Anonymous Inner Class
 
-One common use of anonymous classes is to create function objects. In android, it was mostly used before Java 8 compatibility to create listeners and to pass around function objects such as comparators and threads.
+One common use of anonymous classes is to create function objects. In Android, it was mostly used before Java 8 compatibility to create listeners and to pass around function objects such as comparators and threads.
 
 ```kotlin
 // Anonymous Inner Class
