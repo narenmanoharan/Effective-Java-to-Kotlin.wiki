@@ -250,6 +250,9 @@ inline fun <reified T> runtimeType(): Unit {
 
 > Arrays and Generics do not mix well
 
+**[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Stack.kt)**
+
+
 #### Terms
 
 | Term | Example |
