@@ -98,3 +98,145 @@ Whenever the Type T is unknown and needs to be safely accessed then star project
     return result
   }
 ```
+
+#### Type variance
+
+> #### Invariant
+
+When type parameters are invariant, there is no subtype relationship between the types. That is to say, a type M\<T> is neither a subtype nor a supertype of M\<U>, regardless of the relationship between T and U. So to the complier a Crate<Apple> and a Crate\<Fruit> are as related as a Crate\<Apple> and a Crate\<BigDecimal>.
+
+```kotlin
+class Fruit
+class Apple: Fruit()
+class Orange: Fruit()
+class Crate<T>(val elements: MutableList<T>) { // Crate is just a wrapper around fruits
+    fun add(t: T) = elements.add(t)
+    fun last(): T = elements.last()
+}
+
+fun foo(crate: Crate<Fruit>): Unit {
+    crate.add(Apple()) // does not compile
+}
+
+val oranges = Crate(mutableListOf(Orange(), Orange())) // Since crate can have any fruit, it could also have apples but that would result in an illegal ClassCastException when retrieving the elements
+foo(oranges)
+val orange: Orange = oranges.last()
+```
+
+> #### Covariance
+
+Covariance is used to safely create the subtype-supertype relationship when the logic is sound. This can be done by prefixing the `out` keyword before the Type parameter. Covariance is incredibly powerful and used by many immutable collection types: Sets, lists, maps, iterators, and collections all define type parameters as covariant, in addition to Pair, Triple, Lazy, and many more.
+
+```kotlin
+class Crate<out T>(val elements: List<T>) {
+fun last(): T = elements.last()
+}
+
+// Happy compiler
+val oranges = Crate(listOf(Orange(), Orange()))
+isSafe(oranges)
+```
+
+> #### Covariant return
+
+The return type of a function could also be of Covariant type. 
+
+```kotlin
+open class Animal
+class Sheep: Animal()
+class Frog: Animal()
+
+abstract class Farm {
+    abstract fun get(): Animal
+}
+
+abstract class SheepFarm() : Farm() {
+    abstract override fun get(): Sheep
+}
+
+val farm: Farm = SheepFarm()
+val animal1 = farm.get()
+val sheepFarm = SheepFarm()
+val animal2 = sheepFarm.get()
+```
+
+> #### Contravariance
+
+Contravariance is the opposite of covariance where the subtype and supertype are interchange using the keyword `in`. By marking the type parameter as contravariant, then, for a given type M, M\<T> is a subtype of M\<U> if U is a subtype of T. 
+
+> A function can be invoked with a type or a subtype of the required type.
+
+```kotlin
+interface Listener<in T> {
+    fun onNext(t: T): Unit
+}
+
+class EventStream<in T>(val listener: Listener<T>) {
+    fun start(): Unit = TODO()
+    fun stop(): Unit = TODO()
+}
+
+// Used as
+EventStream<Double>(loggingListener).start()
+EventStream<BigDecimal>(loggingListener).start()
+```
+
+> #### Nothing Type
+
+The first use case is to indicate that a function would never complete normally.
+
+> `Nothing` is a subclass of all the class such that `Any` is a superclass of all the classes. And it is not expected to return a value.
+
+```kotlin
+inline fun error(message: Any): Nothing = throw IllegalStateException(message.toString())
+```
+
+The main use, however, is as a type parameter in variant types. If we have a covariant type, and we want to create an instance that is compatible with all supertypes, we can use `Nothing` as the type parameter. It is useful for creating an empty box.
+
+> Nothing as a type is often used for this trick when we have a type that we might wish to have an empty, or no-op, instance of.
+
+```kotlin
+class Box<out T> // Compatible with  Box<Nothing>()
+```
+
+#### Type erasure
+
+The JVM when converting generic code into bytecode, erases all the generic information to ensure **backwards compatibility** with legacy code. In Java, a class defined as List\<T> in the source code would be compiled simply as List, or List\<Any>, if you like.
+
+We can rectify this by using `@Jvmname`.
+
+```kotlin
+class Foo {
+
+  @JvmName("barString")
+  fun bar(foo: List<String>): String {
+    return ""
+  }
+
+  @JvmName("barInt")
+  fun bar(foo: List<Int>): String {
+    return "2";
+  }
+}
+```
+
+The other approach is a limited form of reification.
+
+#### Type reification
+
+A reifiable type is the name given to a type when its type information can be inspected at runtime. Kotlin has introduced a feature called type reification that enables type information to be kept at runtime for inline functions. To use this feature, we add the keyword reified before the type parameter.
+
+```kotlin
+inline fun <reified T>runtimeType(): Unit {
+    println("My type parameter is " + T::class.qualifiedName)
+}
+```
+
+
+#### Terms
+
+
+| Term | Example |
+| :-: | :-: |
+| Parameterized Type | List\<String> |
+| Generic Type | List\<E> |
