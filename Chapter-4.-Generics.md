@@ -112,7 +112,7 @@ Unchecked checked warning always occur when working with Generics
 
 > Always eliminate every unchecked warning that you can.
 
-If you cannot eliminate a warning but you can prove that your code is typesafe, then and only then suppress the warning with an `@SuppressWarnings("unchecked")` annotation
+If you cannot eliminate a warning but you can prove that your code is typesafe, then and only then suppress the warning with a `@SuppressWarnings("unchecked")` annotation
 
 > Always use `@SuppressWarnings` annotation on the smallest scope possible. Try moving it into a local variable instead of a method if possible.
 
@@ -120,8 +120,12 @@ You cannot use the `@SuppressWarnings` annotation on the return of a function an
 
 > Every time you add the `@SuppressWarnings` annotation, don't forget to add a comment to mention why it's safe to do so.
 
-Also leaving out unchecked warnings creates a sense of complacence which might result in an important warning being left out. So, it is wise to make a decision on suppressing annotations safely and correcting errors that could be corrected.
+Also leaving out unchecked warnings creates a sense of complacency which might result in an important warning being left out. So, it is wise to make a decision on suppressing annotations safely and correcting errors that could be corrected.
 
+## Item 25: Prefer lists to arrays
+
+
+Arrays are covariant in the sense that they can have subtypes and supertypes with respect to their extends relationship. Generic type is invariants which do share the same relationship. But they try to simulate the same with type variance and covariance/contravariance.
 
 
 #### Type variance
@@ -164,7 +168,7 @@ isSafe(oranges)
 
 > #### Covariant return
 
-The return type of a function could also be of Covariant type. 
+The return type of a function could also be of a Covariant type. 
 
 ```kotlin
 open class Animal
@@ -187,7 +191,7 @@ val animal2 = sheepFarm.get()
 
 > #### Contravariance
 
-Contravariance is the opposite of covariance where the subtype and supertype are interchange using the keyword `in`. By marking the type parameter as contravariant, then, for a given type M, M\<T> is a subtype of M\<U> if U is a subtype of T. 
+Contravariance is the opposite of covariance where the subtype and supertype are interchanges using the keyword `in`. By marking the type parameter as contravariant, then, for a given type M, M\<T> is a subtype of M\<U> if U is a subtype of T. 
 
 > A function can be invoked with a type or a subtype of the required type.
 
@@ -206,27 +210,14 @@ EventStream<Double>(loggingListener).start()
 EventStream<BigDecimal>(loggingListener).start()
 ```
 
-> #### Nothing Type
+> Arrays fail at runtime whereas Generics result in compilation error. This fail-fast feature helps in reducing a lot of errors and speeds up the debugging process.
 
-The first use case is to indicate that a function would never complete normally.
 
-> `Nothing` is a subclass of all the class such that `Any` is a superclass of all the classes. And it is not expected to return a value.
-
-```kotlin
-inline fun error(message: Any): Nothing = throw IllegalStateException(message.toString())
-```
-
-The main use, however, is as a type parameter in variant types. If we have a covariant type, and we want to create an instance that is compatible with all supertypes, we can use `Nothing` as the type parameter. It is useful for creating an empty box.
-
-> Nothing as a type is often used for this trick when we have a type that we might wish to have an empty, or no-op, instance of.
-
-```kotlin
-class Box<out T> // Compatible with  Box<Nothing>()
-```
+Arrays are known for their reification, which means that they are aware of their element types at runtime. But Generic types, ensure erasure to maintain backward compatibility. Kotlin also supports type reification in generics with the addition of `reified`.
 
 #### Type erasure
 
-The JVM when converting generic code into bytecode, erases all the generic information to ensure **backwards compatibility** with legacy code. In Java, a class defined as List\<T> in the source code would be compiled simply as List, or List\<Any>, if you like.
+The JVM when converting generic code into bytecode erases all the generic information to ensure **backwards compatibility** with legacy code. In Java, a class defined as List\<T> in the source code would be compiled simply as List, or List\<Any>, if you like.
 
 We can rectify this by using `@Jvmname`.
 
@@ -257,9 +248,7 @@ inline fun <reified T>runtimeType(): Unit {
 }
 ```
 
-
 #### Terms
-
 
 | Term | Example |
 | :-: | :-: |
