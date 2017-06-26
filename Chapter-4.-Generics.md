@@ -125,14 +125,14 @@ Also leaving out unchecked warnings creates a sense of complacency which might r
 ## Item 25: Prefer lists to arrays
 
 
-Arrays are covariant in the sense that they can have subtypes and supertypes with respect to their extends relationship. Generic type is invariants which do share the same relationship. But they try to simulate the same with type variance and covariance/contravariance.
+Arrays are covariant in the sense that they can have subtypes and supertypes with respect to their extends relationship. A generic type is invariants which do share the same relationship. But they try to simulate the same with type variance and covariance/contravariance.
 
 
 #### Type variance
 
 > #### Invariant
 
-When type parameters are invariant, there is no subtype relationship between the types. That is to say, a type M\<T> is neither a subtype nor a supertype of M\<U>, regardless of the relationship between T and U. So to the complier a Crate<Apple> and a Crate\<Fruit> are as related as a Crate\<Apple> and a Crate\<BigDecimal>.
+When type parameters are invariant, there is no subtype relationship between the types. That is to say, a type M\<T> is neither a subtype nor a supertype of M\<U>, regardless of the relationship between T and U. So to the compiler a Crate<Apple> and a Crate\<Fruit> are as related as a Crate\<Apple> and a Crate\<BigDecimal>.
 
 ```kotlin
 class Fruit
@@ -154,7 +154,7 @@ val orange: Orange = oranges.last()
 
 > #### Covariance
 
-Covariance is used to safely create the subtype-supertype relationship when the logic is sound. This can be done by prefixing the `out` keyword before the Type parameter. Covariance is incredibly powerful and used by many immutable collection types: Sets, lists, maps, iterators, and collections all define type parameters as covariant, in addition to Pair, Triple, Lazy, and many more.
+Covariance is used to safely create the subtype-supertype relationship when the logic is sound. This can be done by prefixing the `out` keyword before the Type parameter. Covariance is incredibly powerful and used by many immutable collection types: Sets, lists, maps, iterators, and collections all define type parameters as covariant, in addition to Pair, Triple, Lazy, and much more.
 
 ```kotlin
 class Crate<out T>(val elements: List<T>) {
@@ -217,9 +217,9 @@ Arrays are known for their reification, which means that they are aware of their
 
 #### Type erasure
 
-The JVM when converting generic code into bytecode erases all the generic information to ensure **backwards compatibility** with legacy code. In Java, a class defined as List\<T> in the source code would be compiled simply as List, or List\<Any>, if you like.
+The JVM when converting generic code into bytecode erases all the generic information to ensure **backward compatibility** with legacy code. In Java, a class defined as List\<T> in the source code would be compiled simply as List, or List\<Any>, if you like.
 
-We can rectify this by using `@Jvmname`.
+We can rectify this by using `@JvmName`.
 
 ```kotlin
 class Foo {
@@ -243,7 +243,7 @@ The other approach is a limited form of reification.
 A reifiable type is the name given to a type when its type information can be inspected at runtime. Kotlin has introduced a feature called type reification that enables type information to be kept at runtime for inline functions. To use this feature, we add the keyword reified before the type parameter.
 
 ```kotlin
-inline fun <reified T>runtimeType(): Unit {
+inline fun <reified T> runtimeType(): Unit {
     println("My type parameter is " + T::class.qualifiedName)
 }
 ```
