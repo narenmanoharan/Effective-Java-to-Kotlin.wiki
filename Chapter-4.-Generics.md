@@ -99,6 +99,8 @@ Whenever the Type T is unknown and needs to be safely accessed then star project
   }
 ```
 
+**[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Box.kt)**
+
 #### Type variance
 
 > #### Invariant
