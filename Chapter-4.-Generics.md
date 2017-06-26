@@ -101,6 +101,29 @@ Whenever the Type T is unknown and needs to be safely accessed then star project
 
 **[Code available here](https://github.com/narenkmanoharan/Effective-Kotlin/blob/master/src/main/kotlin/Box.kt)**
 
+## Item 24: Eliminate unchecked warnings
+
+Unchecked checked warning always occur when working with Generics
+
+- Cast warnings
+- Method Invocation warnings
+- Generic array creation warnings
+- Conversion warnings
+
+> Always eliminate every unchecked warning that you can.
+
+If you cannot eliminate a warning but you can prove that your code is typesafe, then and only then suppress the warning with an `@SuppressWarnings("unchecked")` annotation
+
+> Always use `@SuppressWarnings` annotation on the smallest scope possible. Try moving it into a local variable instead of a method if possible.
+
+You cannot use the `@SuppressWarnings` annotation on the return of a function and so you should declare a local variable to handle that.
+
+> Every time you add the `@SuppressWarnings` annotation, don't forget to add a comment to mention why it's safe to do so.
+
+Also leaving out unchecked warnings creates a sense of complacence which might result in an important warning being left out. So, it is wise to make a decision on suppressing annotations safely and correcting errors that could be corrected.
+
+
+
 #### Type variance
 
 > #### Invariant
