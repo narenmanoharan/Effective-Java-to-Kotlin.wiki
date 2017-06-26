@@ -248,6 +248,8 @@ inline fun <reified T> runtimeType(): Unit {
 }
 ```
 
+> Arrays and Generics do not mix well
+
 #### Terms
 
 | Term | Example |
